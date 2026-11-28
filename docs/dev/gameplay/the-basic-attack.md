@@ -31,6 +31,15 @@ on its roost (`atkGood`, the one test every picker asks: the sim, the pointer, t
 or a rock is never a mark. The pointer names it ([the attack order](../multiplayer.md#keyboard-and-mouse),
 `atkPress`, js/app/input.js); a bot names it the same way.
 
+**AUTO ATTACK, League's.** A hero standing with no order and no mark strikes on its own:
+`atkIdle(p, held)` names the nearest foe within `ATK_ACQ` px past the weapon's range (a rival
+body first, a camp's monster only once it hunts, never a rabbit; a rival building only from where
+the hero already stands), and keeps the one it struck last while it stays that close. The hand
+steps the last few px in by route and lets the foe go once it walks off past the pad. So the next
+soldier of a wave is struck the moment the last one falls. Only a hand asks it (`ckIdle`, both
+schemes, js/app/input.js): a walk, a recall or an ability stands it down, and the sim never asks
+it, so a bot's own mark is never overruled.
+
 `attackStep(p, dt, free)` runs it for every player alike (`playerAttack`, js/sim/sim.js):
 
 1. While the mark is good and inside `range` of the mark's edge (`atkIn`, `atkGap`), the feet are

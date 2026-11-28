@@ -86,6 +86,35 @@ function atkGap(p, t) {
   return Math.max(0, Math.hypot(t.x - p.x, t.y - p.y) - unitRadius(t));
 }
 function atkIn(p, t, slack) { return atkGap(p, t) <= attackOf(p).range + (slack || 0); }
+// League's AUTO ATTACK: the mark a hero standing with no order of its own
+// strikes - the nearest foe within ATK_ACQ of the weapon's range (the next
+// soldier of a wave a step past the last one): a rival body
+// first, a camp only once it is awake (never a rabbit or a sleeping den,
+// which an idle hand must not start), and a rival building only when no body
+// is in reach. `held`, the mark it struck last, is kept while it stays good
+// and within that, so the hand never flicks to a nearer body mid-fight. It
+// steps in no further: a foe that walks off past ATK_ACQ is let go. A hand asks this
+// (ckStep / wasdStep, js/app/input.js); the sim never does, so a bot's own
+// choice of mark is never overruled.
+const ATK_ACQ = 16; // px past the weapon's range an idle hand still takes a foe from, and steps in to strike
+function atkIdle(p, held) {
+  const fair = (e) => atkGood(p, e) && (unitTeam(e) >= 0 || (!!e.home && !!e.target)); // wildlife only a camp that hunts
+  if (held && !atkIsEagle(held) && fair(held) && atkIn(p, held, atkIsStruct(held) ? ATK_LEASH : ATK_ACQ)) return held;
+  const r = attackOf(p).range;
+  let best = null, bd = Infinity;
+  for (const e of unitsNear(p, p.x, p.y, r + ATK_ACQ + 24)) {
+    if (!fair(e) || !atkIn(p, e, ATK_ACQ)) continue;
+    const d = atkGap(p, e);
+    if (d < bd) { bd = d; best = e; }
+  }
+  if (best) return best;
+  for (const s of structsNear(p, p.x, p.y, r + 48)) { // a building only from where the hero stands: never a step toward a tower
+    if (!atkGood(p, s) || !atkIn(p, s)) continue;
+    const d = atkGap(p, s);
+    if (d < bd) { bd = d; best = s; }
+  }
+  return best;
+}
 // where on the mark a blow is aimed: a body's middle, a building's centre
 function atkPt(t) {
   if (atkIsStruct(t)) { const c = structCenter(t); return { x: c.x, y: c.y - 4 }; }
