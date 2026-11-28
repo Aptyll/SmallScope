@@ -164,7 +164,9 @@ Nothing is aimed or held. Under WASD the newest order wins: walk keys already do
 stand aside (`ck.gate`, `wasdGate`) so the hero stops, walks in and strikes while they stay down,
 and a walk key pressed after it (a fresh one, or one let go and pressed again) calls the chase off
 and keeps the mark, so letting go inside range strikes again (League's kite: step, stop, hit), and a press on open
-ground drops it (`wasdStep`). The lock breaks the way the CLICK scheme's does (`ckSees`). **What
+ground drops it (`wasdStep`). The lock breaks the way the CLICK scheme's does (`ckSees`). With no
+mark and no order the hand strikes on its own, League's AUTO ATTACK (`ckIdle`, both schemes:
+[the basic attack](gameplay/the-basic-attack.md#the-attack)). **What
 the eye gets** (`drawClickMarks`, js/draw/marks.js): a red ring under the mark and a faint one
 under a hovered rival, and the weapon's range drawn round the hero's feet while a rival is
 hovered or the mark is out of range: dotted until the mark is inside it, solid once it is.
@@ -183,7 +185,7 @@ open it.
 
 ### The CLICK scheme
 
-The keyboard's second scheme (`settings.scheme = 'click'`; the `click to move` banner, input.js),
+The keyboard's default scheme (`settings.scheme = 'click'`; the `click to move` banner, input.js),
 the League / StarCraft / Age of Empires grammar, built to stand alone: **the right button is the
 hand and no key walks the body** (WASD and the arrows are off the feet). Every
 gesture is an *order* on `ck.order` and the sim never learns which scheme is in hand — `ckStep`

@@ -149,7 +149,7 @@ function mendBinds() {
   settings.bindsClick = mend(settings.bindsClick, 'click');
   delete settings.bindsMouse;
   if (settings.scheme === 'mouse') settings.scheme = 'click';
-  if (!SCHEMES.includes(settings.scheme)) settings.scheme = 'wasd';
+  if (!SCHEMES.includes(settings.scheme)) settings.scheme = 'click';
 }
 // a key event carries only a key, read against the live map
 function keyIs(e, a) { return e.key === binds()[a]; }                                // is this key event the action's?
@@ -594,16 +594,29 @@ function wasdStep(p, dt, mx, my) {
   if (!t || mx || my) ck.order = null; // a walk key calls the chase off; the mark stays
   // the chase holds until a key walks: in range the feet stand and strike,
   // and a mark that steps out of range is followed in again
+  const walk = (x, y, reach) => { const n = navTo(p, x, y, PLAYER_R, reach || 0, dt, NAV_BUDGET * 4); if (!n.ok) { ck.order = null; return -1; } r.mx = n.dx; r.my = n.dy; return n.d; };
   if (t && ck.order && ck.order.kind === 'chase' && !atkIn(p, t)) {
-    const walk = (x, y, reach) => { const n = navTo(p, x, y, PLAYER_R, reach || 0, dt, NAV_BUDGET * 4); if (!n.ok) { ck.order = null; return -1; } r.mx = n.dx; r.my = n.dy; return n.d; };
     atkWalkTo(p, t, walk);
   }
-  r.atk = t;
+  r.atk = t || ckIdle(p, mx || my, walk);
   return r;
+}
+// AUTO ATTACK, League's (atkIdle, js/sim/attack.js): a hero standing with no
+// order and no mark strikes the nearest foe at its weapon's reach - the next
+// soldier the moment the last one falls, a rival that walks into reach -
+// stepping the last few px in by route (`walk`, the scheme's navTo leg), and
+// lets it go when it walks off. Anything the hand is busy with (a walk, a
+// recall, an ability) stands it down.
+function ckIdle(p, busy, walk) {
+  const home = p.recallT > 0 || (p.input.cmd && p.input.cmd.kind === 'recall'); // the walk home is a channel no idle blow breaks
+  if (busy || home || p.input.ability >= 0) { ck.auto = null; return null; }
+  ck.auto = atkIdle(p, ck.auto);
+  if (ck.auto && !atkIn(p, ck.auto)) atkWalkTo(p, ck.auto, walk);
+  return ck.auto;
 }
 
 // ------------------------------------------------------------ click to move
-// THE SECOND KEYBOARD SCHEME (settings.scheme 'click'; 'wasd' is the first,
+// THE DEFAULT KEYBOARD SCHEME (settings.scheme 'click', League's; 'wasd' is the other,
 // and the KEYBOARD listing's top row switches): the right button is the hand
 // and NO KEY WALKS THE BODY. A right press on open ground is an ORDER to walk
 // there by route - navTo, the bots' own walker, so the same feet round the
@@ -634,10 +647,10 @@ const CK_COL = { move: '#f4f7ff', work: '#ffd95c', foe: '#ff6a5c' }; // the ring
 //        | {kind:'use', what:'shop', o, tx, ty}
 // lock: the unit the tool is on; arm: A pressed, the next left press lays the attack-move; follow: the
 // right button is down over open ground; mark: the last ring on the snow
-const ck = { order: null, lock: null, arm: false, follow: false, mark: null, gate: null };
+const ck = { order: null, lock: null, arm: false, follow: false, mark: null, gate: null, auto: null };
 function ckOn() { return settings.scheme === 'click'; }
-function ckClear() { ck.order = null; ck.lock = null; ck.arm = false; ck.follow = false; ck.gate = null; }
-function ckOrder(o, mx, my, kind) { ck.order = o; ck.lock = null; ck.mark = { x: mx, y: my, t: CK_MARK_T, col: CK_COL[kind] }; }
+function ckClear() { ck.order = null; ck.lock = null; ck.arm = false; ck.follow = false; ck.gate = null; ck.auto = null; }
+function ckOrder(o, mx, my, kind) { ck.order = o; ck.lock = null; ck.auto = null; ck.mark = { x: mx, y: my, t: CK_MARK_T, col: CK_COL[kind] }; }
 // where a press landed, in the world: the chart's tile, the disc's point,
 // or the ground under the pointer - null over the HUD or off the map. `far`
 // says it came off a map, where only a walk can be meant.
@@ -769,7 +782,7 @@ function ckStep(p, dt) {
     r.aimX = q.x; r.aimY = q.y;
     if (!atkIn(p, t)) atkWalkTo(p, t, walk);
     r.atk = t;
-  }
+  } else r.atk = ckIdle(p, !!ck.order, walk); // standing with no order: AUTO ATTACK (ckIdle)
   // an ability casts at the POINTER, never at the lock (the skillshot's
   // grammar): for that one step the aim is the pointer
   if (inp.ability >= 0 && t) { r.aimX = mouseWX(); r.aimY = mouseWY(); }

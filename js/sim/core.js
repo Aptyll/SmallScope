@@ -203,7 +203,7 @@ const state = {
 // volume is the master dial; musicVol and sfxVol sit under it (SFX.setVolume /
 // setMusicVolume / setSfxVolume). A save written before the split simply has
 // neither key and keeps the defaults - no version bump needed.
-const settings = { v: 5, volume: 0.5, musicVol: 0.7, sfxVol: 1, mmSize: 1, mmZoom: 5, hudScale: 1, muted: false, info: false, pixelCursor: true, hitbox: 0,
+const settings = { v: 6, volume: 0.5, musicVol: 0.7, sfxVol: 1, mmSize: 1, mmZoom: 5, hudScale: 1, muted: false, info: false, pixelCursor: true, hitbox: 0,
   // your side is painted BLUE and the rival side RED whatever team the roster
   // dealt you (skin(), js/sim/player.js); off = the roster's real colours
   teamBlue: true,
@@ -235,11 +235,11 @@ const settings = { v: 5, volume: 0.5, musicVol: 0.7, sfxVol: 1, mmSize: 1, mmZoo
   // screen's edge (the `camera modes` banner, js/app/canvas.js)
   camFree: false,
   relay: '',          // the match relay (host:port) this screen talks to; empty = the page's own host (netRelay, js/net/net.js)
-  // the keyboard scheme: 'wasd' (the keys walk, the mouse aims), 'click'
-  // (the right button walks and orders - the `click to move` banner,
-  // js/app/input.js). The CONTROLS page's top row; each scheme keeps its own
-  // binds (settings.binds / bindsClick, mended by mendBinds).
-  scheme: 'wasd',
+  // the keyboard scheme: 'click' (the right button walks and orders, League's
+  // way - the `click to move` banner, js/app/input.js) or 'wasd' (the keys
+  // walk, the mouse aims). The CONTROLS page's top row; each scheme keeps its
+  // own binds (settings.binds / bindsClick, mended by mendBinds).
+  scheme: 'click',
   // the GAME page's size dials, one per HUD widget (hudSizes, js/ui/strip.js):
   // hudScale the bottom strip, hudRail the team rail along the top; the
   // minimap's is mmSize above (1 = MM_R_BASE px of radius, applyMinimapSize)
@@ -303,6 +303,13 @@ function loadSettings() {
     if (s && (s.v | 0) < 5) {
       if (s.mmR != null) settings.mmSize = (s.mmR | 0) / 24;
       settings.v = 5;
+    }
+    // ...and one from before click to move was the default (0.999.4): every
+    // profile starts on it once, League's movement; WASD stays a pick away on
+    // the CONTROLS page
+    if (s && (s.v | 0) < 6) {
+      settings.scheme = 'click';
+      settings.v = 6;
     }
     delete settings.mmR;
     settings.mmZoom = Math.max(0, Math.min(MM_ZOOMS.length - 1, settings.mmZoom == null ? 5 : settings.mmZoom | 0));

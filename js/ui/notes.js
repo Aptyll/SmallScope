@@ -505,6 +505,7 @@ const PATCH_DIGEST = [
     ['EVERYTHING CASTS A SHADOW FROM ONE SUN', '0.279'],
   ]],
   ['FIGHTING AND TRADE', [
+    ['AUTO ATTACK: STANDING STILL, YOUR HERO HITS THE NEXT FOE IN REACH WHEN THE LAST ONE FALLS', '0.999.4'],
     ['NO SUMMONER SPELLS: A HERO IS ITS FOUR ABILITIES AND ITS ITEMS', '0.961'],
     ['A NEW HERO, FOSSOR THE DIGGER: PLANTS HIS FEET AND TAKES LESS FROM EVERY HIT', '0.940'],
     ['FOSSOR GOES UNDER THE SNOW, HEAPS A WALL OF SNOW AND BREAKS THE GROUND UNDER A FIGHT', '0.940'],
@@ -624,6 +625,7 @@ const PATCH_DIGEST = [
     ['THE PIERCING SHOT FLIES TWICE AS FAR', '0.273'],
   ]],
   ['MENUS AND CONTROLS', [
+    ['CONTROLS: click to move is the default, right click walks and attacks; WASD on the CONTROLS page', '0.999.4'],
     ['LADDER: every RANKED player on Steam by rating; any row opens their profile', '0.998'],
     ['ZOOM: all the way out fills the screen on every display, and none sees farther than 1080p', '0.984'],
     ['BOTS keep to their role for the first 6 minutes, then roam', '0.964'],
