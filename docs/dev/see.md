@@ -7,7 +7,7 @@ the game before it draws, and how it checks what it drew. Making the art is the 
 ([art.md](art.md)); film and GIFs are the media kit ([media.md](media.md)), which this stands on.
 
 It needs nothing running: it serves the tree itself, opens headless Chrome (`CHROME=<path>` if none
-is found), stages the spot and holds the clock. Node only, no packages. A look takes about three
+is found), stages the spot and holds the clock. Node only, no packages (`--film` also needs Python). A look takes about three
 seconds. Work folders (`W` below) stay outside the repo, in the project files.
 
 ## What to run
@@ -105,6 +105,39 @@ the world, and the tool says so.
 - **You still cannot judge your own read.** A look tells you what is there; whether it reads is the
   blind reader's call (the `art` skill, step 4). Give the reader `close` or `far`, never a sheet
   with a headline on it.
+
+## Motion
+
+A still cannot show a late hit, a tremble or a thing that pops. `--film` plays a moment tick by tick,
+measures it and prints what it found in plain words; `LOOK` marks what usually reads as a fault.
+
+```
+node app/see/see.js --spot lane-bot-mid --hero ARMATOS@-26,0:right,NIX@26,0:foe:left --film 2 --act "cast 1" --out W/cast
+node app/see/see.js --spot lane-bot-mid --hero none --wide --do app/see/swarm.js --film 4.5 --out W/swarm   # 20 against 20
+node app/see/see.js --spot orca --stocked --film 4 --out W/idle      # a place left alone: is it alive or a still
+python3 app/see/motion.py x.gif --out W/x                            # any GIF, video or folder of PNGs, from any game
+```
+
+| file | what it answers |
+| --- | --- |
+| `moments.png` | what it looks like, at up to 8 frames picked where the picture changed, stamped in ms |
+| `trail.png` | where it went and when, blue first to red last; dots are a body every 3 frames, so far apart is fast. A crowd shows its paths only |
+| `beat.png` | the timing: how much is on show, how much changes, hits, sounds, speeds |
+| `alive.png` | (nothing done) what moves in the place, and what is dead still |
+| `vs.png` | (`--vs`) today over new at the same milliseconds |
+| `screen-*.png` | the real screen, HUD on, at the moments that matter |
+| `moment.gif` | for people: a reader's eye gets one frame of a GIF |
+
+It looks for a late first change, a blink too short to read, things cut off with no fade, a hit the
+picture or the sound does not answer, flicker, flashes, bodies that jump, shiver or stall, and a
+crowd standing in one blob. The limits are ours, not Noah's: a `LOOK` is a place to look, never a verdict.
+
+`--act` is `[tick] [#hero] cast N | hit | roll | walk dx,dy | stop`, joined by `;`. In a `--do` file
+`S.at(tick, fn)` books anything else and `S.each = (tick) => ...` runs every tick: only what is booked
+counts as the act, since the film is compared with a twin of the same stage where none of it is done
+(so wind and clouds never count). `--follow` uses the game's own camera. `motion.py` needs Python with
+Pillow and numpy. A GIF or video has no log, so bodies, hits and sounds are not measured there; give
+`--at MS` for the press and `--px N` for a video blown up N times.
 
 ## Staging of your own
 

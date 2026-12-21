@@ -27,6 +27,12 @@
 //                         the art. Writes vs-*.png and counts the pixels that differ.
 //   --strip N[@T]         N frames T ticks apart (default 6) of the close look in one sheet,
 //                         the sim running: an idle, a sway, a walk-in
+//   --film [SECS]         a moment on the run, every tick of it, read for you (motion.py):
+//                         what moved, when, where to, and what a player would feel. Default 1.5
+//   --act "cast 1; 30 hit" what the heroes do on it: [tick] [#hero] cast N | hit | roll |
+//                         walk dx,dy | stop. Without it the film is the place left alone
+//   --follow              the game's own camera on the film, not one held on the spot
+//   --wide                the film at half the zoom: twice the ground
 //   --do FILE.js          staging of your own, run in the page once the stage is set, with
 //                         S (SEE), M (MEDIA), D (DBG) and at = [x, y]; --ticks N runs the sim after
 //   --stocked             every camp out now, the timed ones too (the orca, the bear)
@@ -42,6 +48,7 @@ const path = require('path');
 const http = require('http');
 const { execFileSync } = require('child_process');
 const { open, args, sleep } = require('../media/browser');
+const { shootFilm } = require('./film');
 
 const ROOT = path.join(__dirname, '..', '..');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.ico': 'image/x-icon',
@@ -231,15 +238,16 @@ async function shootMap(A, sides, dir) {
     if (!A.spots && (A.vs || hasArt)) {
       let root = ROOT, ref = 'this tree without the art';
       if (A.vs) { ref = A.vs === true ? 'origin/main' : A.vs; const e = exportRef(ref); root = temp = e.dir; ref += ' ' + e.sha.slice(0, 7); }
-      sides.push({ name: 'today', ref, st: await stage(root, A, false) });
+      sides.push({ name: 'today', root, ref, st: await stage(root, A, false) });
     }
-    sides.push({ name: 'new', st: await stage(ROOT, A, true) });
+    sides.push({ name: 'new', root: ROOT, st: await stage(ROOT, A, true) });
     const pg = sides[sides.length - 1].st.pg;
     if (A.spots) { for (const s of await pg.eval(() => SEE.spots())) console.log(s.name.padEnd(24) + ('tile ' + s.tile).padEnd(16) + s.also.join(' ')); return; }
     const dir = path.resolve(A.out);
     fs.mkdirSync(dir, { recursive: true });
-    const out = A.map ? await shootMap(A, sides, dir) : await shootSpot(A, sides, dir);
+    const out = A.map ? await shootMap(A, sides, dir) : A.film ? await shootFilm(A, sides, dir, (s) => stage(s.root, A, s.name !== 'today')) : await shootSpot(A, sides, dir);
     if (sides.length > 1) out.today = sides[0].ref;
+    if (A.film) { fs.writeFileSync(path.join(dir, 'look.json'), JSON.stringify(out, null, 1)); console.log(out.said); return; }
     // a picture longer than an eye takes whole is for people: a reader's eye would shrink it
     const all = out.files.concat(...out.vs.map((v) => [v.file, v.where, v.zoom].filter(Boolean)));
     out.big = all.filter((f) => { const b = fs.readFileSync(f); return Math.max(b.readUInt32BE(16), b.readUInt32BE(20)) > EYE; }).map((f) => path.basename(f));

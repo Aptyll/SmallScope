@@ -268,6 +268,98 @@ window.SEE = (function () {
     return c.toDataURL('image/png');
   };
 
+  // ---- the film ------------------------------------------------------------------------
+  // A moment on the run, for app/see/motion.py to read: every tick stepped and painted
+  // once, as the game does it, and handed back as the world layer (1 image px a world px,
+  // no HUD) with what the sim knew on that frame. S.at(tick, fn) books a line of staging
+  // (tick 0 is the act); --act books the common ones.
+  // A twin of the stage (S.twin) is filmed with none of it done: the difference is the act's.
+  const booked = [];
+  S.at = function (tick, fn) { booked.push([tick, fn]); };
+  const VERBS = {
+    cast(p, n) { p.input.ability = +n - 1; },
+    hit(p) { p.seeHit = rivalOf(p); }, // stepping in first when it is out of reach
+    roll(p) { p.input.dodge = true; },
+    walk(p, to) { const [dx, dy] = to.split(',').map(Number); p.seeGo = [p.x + dx, p.y + dy]; },
+    stop(p) { p.input.atk = p.seeHit = null; p.seeGo = null; p.input.mx = p.input.my = 0; },
+  };
+  const rivalOf = (p) => players.filter((q) => q.team !== p.team && !q.dead).reduce((b, q) => (!b || Math.hypot(q.x - p.x, q.y - p.y) < Math.hypot(b.x - p.x, b.y - p.y) ? q : b), null);
+  let cast = []; // the heroes on the stage, in the order --hero named them
+  // "cast 1; 30 hit; 60 #2 walk 40,0": [tick] [#hero] verb [what], the first hero unless told
+  S.acts = function (text, ids) {
+    cast = ids.map((id) => players[id]);
+    for (const p of cast) { // every key bought and ready, so an act is never refused for want of a level
+      p.level = LEVEL_MAX; p.abLv = p.abLv.map((v, i) => abLvMax(p, i)); p.abCd = p.abCd.map(() => 0); p.hp = p.maxHp;
+      const foe = rivalOf(p), near = foe && Math.hypot(foe.x - p.x, foe.y - p.y) < 300;
+      p.seeAim = near ? foe : null; if (near) p.dir = foe.x < p.x ? 'left' : 'right';
+    }
+    for (const one of String(text || '').split(';').map((t) => t.trim()).filter(Boolean)) {
+      const m = /^(?:(\d+)\s+)?(?:#(\d+)\s+)?([a-z]+)(?:\s+(\S+))?$/.exec(one);
+      if (!m || !VERBS[m[3]]) throw new Error('an act is "[tick] [#hero] ' + Object.keys(VERBS).join('|') + ' [what]", not "' + one + '"');
+      const p = cast[(+m[2] || 1) - 1];
+      if (!p) throw new Error('no hero #' + m[2] + ' on the stage for "' + one + '"');
+      if (m[3] === 'cast' && !abOf(p, +m[4] - 1)) throw new Error('no key ' + m[4] + ' in "' + one + '"');
+      if (m[3] === 'walk' && !/^-?[\d.]+,-?[\d.]+$/.test(m[4] || '')) throw new Error('walk takes dx,dy, not "' + one + '"');
+      S.at(+m[1] || 0, () => VERBS[m[3]](p, m[4]));
+    }
+  };
+  // what every tracked body is called on the film: its kind and its place in its own list
+  const bodies = () => {
+    const out = [];
+    players.forEach((p) => { if (p.active && !p.dead) out.push([(CLASSES[p.cls].name + '-' + p.id).toLowerCase(), p]); });
+    animals.forEach((a) => out.push([a.kind, a]));
+    robots.forEach((b) => out.push([b.merchant ? 'merchant' : 'soldier', b]));
+    arrows.forEach((a) => out.push(['shot', a]));
+    return out;
+  };
+  const named = new WeakMap(), count = {};
+  const nameOf = (kind, b) => { if (!named.has(b)) { count[kind] = (count[kind] || 0) + 1; named.set(b, /-\d+$/.test(kind) ? kind : kind + '-' + count[kind]); } return named.get(b); };
+  // the stage held at the film's zoom; `follow` leaves the camera to the game
+  S.filmStart = function (o) {
+    D.setK(o.k, true); D.hideUI = false; M.draw = true; M.speed = 1; M.cam = SEE.focus.slice(); S.follow = !!o.follow;
+    mouse.x = VIEW_W / 2; mouse.y = VIEW_H / 2;
+    camX = Math.round(M.cam[0] - WV_W / 2); camY = Math.round(M.cam[1] - WV_H / 2);
+    M.ev.length = 0; M.hits.length = 0;
+    S.f0 = M.frame; S.lead = o.lead; S.kept = o.keep ? [] : null;
+    S.view = [WV_W & ~1, WV_H & ~1]; // the odd px over is the sliver a sliding camera needs
+    return { view: S.view, k: D.getZoom().k };
+  };
+  // `n` ticks on: the world layer of each and the sim's log. The screen of each stays in the
+  // page at a game px a px (kept), for filmScreen to hand over the few worth seeing
+  S.filmRun = function (n) {
+    const rows = [], world = [], game = document.getElementById('game');
+    for (let i = 0; i < n; i++) {
+      const t = M.frame - S.f0 - S.lead, hits = M.hits.length, cues = M.ev.length;
+      for (const b of booked) if (b[0] === t && !S.twin) b[1]();
+      for (const p of cast) {
+        const foe = p.seeAim;
+        p.input.aimX = foe ? foe.x : p.x + (p.dir === 'left' ? -80 : p.dir === 'right' ? 80 : 0);
+        p.input.aimY = foe ? foe.y - 6 : p.y - 6 + (p.dir === 'up' ? -80 : p.dir === 'down' ? 80 : 0);
+        if (p.seeHit) { if (atkIn(p, p.seeHit)) { p.input.atk = p.seeHit; p.input.mx = p.input.my = 0; } else M.drive(p, p.seeHit.x, p.seeHit.y); }
+        if (p.seeGo) { M.drive(p, p.seeGo[0], p.seeGo[1], 2); if (!p.input.mx && !p.input.my) p.seeGo = null; }
+      }
+      if (S.each && !S.twin) S.each(t);
+      const plate = overheadPlate; // the names and health frames ride every body: off the world layer, on the screen
+      overheadPlate = function () {};
+      if (S.follow) { window.__seeT += 1000 / 60; update(1 / 60); render(); M.frame++; } else M.tick();
+      overheadPlate = plate;
+      const row = { t, cam: [wOX, wOY], tr: {} };
+      for (const [kind, b] of bodies()) if (b.x > wOX - 16 && b.x < wOX + WV_W + 16 && b.y > wOY - 16 && b.y < wOY + WV_H + 32) row.tr[nameOf(kind, b)] = [M.fix(b.x), M.fix(b.y)];
+      row.hits = M.hits.slice(hits).map((h) => h[3]);
+      row.cues = M.ev.slice(cues).map((e) => e[1]);
+      const [w, wg] = canv(S.view[0], S.view[1]); // worldCv is sized for the farthest zoom: only the view's part of it is this frame
+      wg.drawImage(worldCv, 0, 0);
+      rows.push(row); world.push(w.toDataURL('image/png'));
+      if (S.kept) { render(); const [c, g] = canv(game.width / devScale, game.height / devScale); g.drawImage(game, 0, 0, c.width, c.height); S.kept.push(c); }
+    }
+    return { rows, world };
+  };
+  S.filmScreen = function (i) {
+    const k = S.kept[i], [c, g] = canv(k.width * devScale, k.height * devScale);
+    g.drawImage(k, 0, 0, c.width, c.height);
+    return c.toDataURL('image/png');
+  };
+
   // ---- sheets -------------------------------------------------------------------------
   // panels in a grid on a dark ground, each under its own label in the game's font:
   // [{ url, label, crop: [x, y, w, h], scale }]; nothing is ever resampled off whole px

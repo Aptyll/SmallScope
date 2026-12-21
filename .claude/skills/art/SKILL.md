@@ -39,6 +39,7 @@ Look at today's game before a pixel.
 node app/see/see.js --spots                              # every named place on the map
 node app/see/see.js --spot wolf-den --time day,night --out W/see   # the place far, as played (HUD on) and close
 node app/see/see.js --map --out W/map                    # the whole map and a chart of every place
+node app/see/see.js --spot lane-bot-mid --film --act "cast 1" --out W/film   # a moment in motion: what moves, when, and what looks wrong
 node app/server.js &
 node app/art/stage.js --cut W/refs --out W/today.png     # today's hero, wolf, rabbit, bear as 1x PNGs
 node app/art/cut.js --out W/refs scrap.left.idle tree.0  # any sprite in the game at 1x, by name (--list shows the names)
@@ -93,6 +94,9 @@ Every kept round, before Noah sees anything:
   `node app/see/see.js --spot wolf-den --swap wolf=W/<name>/now/side.png --time day,night --out W/vs`
   (`--put FILE.png@dx,dy:ground|stand|beast` for a thing with no sprite yet). Read the `vs-*`
   sheets and the count of pixels that differ; `NO PIXEL DIFFERS` means look at another spot.
+- **In motion**, for anything that moves (a walk, an effect, a crowd): `--film` with today beside
+  new, or `python3 app/see/motion.py x.gif --out W/film` on a concept's GIF or video
+  ([see.md](../../../docs/dev/see.md#motion)). A still never shows a late, jumping or trembling thing.
 - **`check.py`** runs inside the round. A FAIL is a certain fault: fix it. A WARN is a place to look.
 - **The blind read.** `python3 app/art/blind.py W/tiles.png W/old.png W/<name>/r1/side.png [today's
   sprites, other rounds]`. Give only `tiles.png`, copied to a path that names nothing, to a fresh
