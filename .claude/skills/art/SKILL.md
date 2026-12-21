@@ -28,6 +28,10 @@ Three rules hold for all of it:
 | A fix inside a kept look: a stray pixel, a missing facing, a colour that melts into snow | before and after in the PR reply | 1, 3, 4, 6 |
 | "I just want to see" | stills only, no PR | 1 to 5 |
 
+**A whole picture** (concept art of a world or a level, a title scene, any frame that must look good as
+a frame) is made with [scenes.md](scenes.md) in place of steps 2 to 4: it is planned as big shapes
+of dark and light first, and its tool is `app/art/scene.py`.
+
 A redraw of a thing Noah kept holds its silhouette and face and changes one thing. A piece he
 rejected is not polished again: bring a new design or a new subject.
 

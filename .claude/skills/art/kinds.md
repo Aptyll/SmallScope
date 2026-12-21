@@ -93,7 +93,9 @@ The bar is ARMATOS. Read `js/sprites/armatos.js` first.
 
 ## Terrain and places
 
-A place (a camp, a base, a shop, a pit) is judged as a frame, never as a sprite.
+A place (a camp, a base, a shop, a pit) is judged as a frame, never as a sprite. Plan it as big
+shapes of dark and light first ([scenes.md](scenes.md), steps 1 and 2), and run
+`python3 app/art/scene.py read` on what `see.js` shows you.
 
 - **Built** in the running map, not on a board. See it with
   `node app/see/see.js --spot <place> --time day,night --out W` (far, as played, close;
