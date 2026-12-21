@@ -98,6 +98,7 @@ One family, on today's sprites. Measure against them in a real frame, never from
 | `bench.py` | the sprite big enough to count its pixels, a ruler down two sides, beside the neighbours it must stand next to at the same zoom, then all of them at 1x, 2x and 4x. `round.py` writes it as `bench.png` |
 | `round.py` | one round of an asset file: paints every view, runs the checks, builds the board, with `--frame` the real game frames, with `--keep` saves the round so the next is judged against it |
 | `board.py` | the board: each sprite big on snow, on road earth, as a flat shape, in greys, then all at 1x and 2x, then the game frames |
+| `scene.py` | a whole frame: `plan` lays out big shapes of dark and light, `paint` paints a scene file at 1x with one light over everything, `read` shows any picture's values, its squint and where the eye is pulled, and names plain faults. The procedure is [scenes.md](../../.claude/skills/art/scenes.md) |
 | `stage.js` | the art standing in a real game frame beside today's hero, wolf, deer and bear, on snow and on the road, drawn by the game with its shade and health frame. `--cut DIR` saves today's sprites at 1x |
 | `check.py` | the certain faults: touches the canvas, wrong size for its kind, over 24 colours, border not ink, melts into snow, head too small, under 16 team pixels. The rest are WARN |
 | `blind.py` | numbered, unnamed, shuffled tiles for a reader with no brief, and the key beside them |

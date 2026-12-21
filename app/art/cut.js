@@ -3,6 +3,8 @@
 // a player sees, team paint and all. Needs `node app/server.js` up.
 //   node app/art/cut.js --list [pattern]            every sprite's name and size (SPRITES.<name>)
 //   node app/art/cut.js --out DIR pattern [...]     save the sprites whose name holds a pattern
+//   node app/art/cut.js --out DIR --heroes          every hero with their weapon in hand, each way, standing and
+//                                                   mid-stride (ARMATOS.up.run.png): 64x64, the feet at (32, 44)
 // A name is the path under SPRITES: scrap.left.idle.0, tree.0, teamBuild.0.stall, orca.right.idle.0.
 // Then `Art.from_png('DIR/scrap.left.idle.0.png')` (app/art/px.py) is that sprite as a grid to edit.
 'use strict';
@@ -34,7 +36,21 @@ const { openGame, args } = require('../media/browser');
     };
     walk(SPRITES, '', 0);
     return res;
-  }, pats, !!A.out);
+  }, A.heroes && !pats.length ? ['no sprite, heroes only'] : pats, !!A.out);
+  if (A.heroes && A.out) {
+    await pg.inject(path.join(__dirname, '..', 'media', 'stage.js'));
+    list.push(...await pg.eval(() => {
+      MEDIA.boot({ k: 4, time: 0.45 });
+      const res = [], p = player, was = ctx;
+      for (let i = 0; i < CLASSES.length; i++) for (const d of ['up', 'down', 'left', 'right']) for (const run of [false, true]) {
+        setClass(p, i); Object.assign(p, { dir: d, vx: 0, vy: run ? -60 : 0, moving: run, animT: 2, invuln: 0, x: 100, y: 100 });
+        const c = document.createElement('canvas'); c.width = c.height = 64; ctx = c.getContext('2d');
+        try { drawPlayer(p, 68, 60, 1.2, true); } finally { ctx = was; }
+        res.push({ name: CLASSES[i].name + '.' + d + (run ? '.run' : ''), w: 64, h: 64, url: c.toDataURL('image/png') });
+      }
+      return res;
+    }));
+  }
   if (A.out) {
     fs.mkdirSync(A.out, { recursive: true });
     for (const s of list) fs.writeFileSync(path.join(A.out, s.name + '.png'), Buffer.from(s.url.split(',')[1], 'base64'));
