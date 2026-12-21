@@ -1,5 +1,5 @@
 {
- "about": "What Noah kept and what he rejected, at the game's own pixels. Every row has a verdict he gave himself: `kept` is a pick or a yes, `rejected` a no. `words` say what he said and what exactly he judged; `why` is Claude's reading and may be wrong. Read by app/art/review.py; add a row with `review.py add`.",
+ "about": "What Noah kept and what he rejected, at the game's own pixels. Every row has a verdict he gave himself: `kept` is a pick or a yes, `rejected` a no. `words` say what he said and what exactly he judged; `why` is Claude's reading and may be wrong. Read by app/art/review.py; add a row with `review.py add`. `set` names the job a piece was drawn for: pieces of one set give each other away, so a test never shows one while hiding another.",
  "items": [
   {
    "id": "deer",
@@ -26,7 +26,8 @@
    "verdict": "kept",
    "date": "2026-10-04",
    "words": "maybe we shouldn't change the silhouette or face shape",
-   "why": "rolling shoulders and a low head: it walks. Fitted to his reference picture"
+   "why": "rolling shoulders and a low head: it walks. Fitted to his reference picture",
+   "set": "bear"
   },
   {
    "id": "armatos",
@@ -53,7 +54,8 @@
    "verdict": "kept",
    "date": "2026-11-10",
    "words": "look great",
-   "why": "a robot that is a person: one lamp eye is the face, the spade says the job"
+   "why": "a robot that is a person: one lamp eye is the face, the spade says the job",
+   "set": "robot-heroes"
   },
   {
    "id": "portitor",
@@ -62,7 +64,8 @@
    "verdict": "kept",
    "date": "2026-11-10",
    "words": "look great",
-   "why": "the pack on its back is the whole idea and shows from every side"
+   "why": "the pack on its back is the whole idea and shows from every side",
+   "set": "robot-heroes"
   },
   {
    "id": "strider",
@@ -71,7 +74,8 @@
    "verdict": "kept",
    "date": "2026-11-16",
    "words": "looks great",
-   "why": "one idea in five words (a lamp box on stilts), a lean, a lit eye that says where it looks"
+   "why": "one idea in five words (a lamp box on stilts), a lean, a lit eye that says where it looks",
+   "set": "robot-camp"
   },
   {
    "id": "headlamp",
@@ -80,7 +84,8 @@
    "verdict": "kept",
    "date": "2026-11-16",
    "words": "let the camp just be 3 headlamps",
-   "why": "he asked for lights that are intentional, with persona: cyan is sight, amber is anger, nothing else glows"
+   "why": "he asked for lights that are intentional, with persona: cyan is sight, amber is anger, nothing else glows",
+   "set": "robot-camp"
   },
   {
    "id": "pump",
@@ -98,7 +103,8 @@
    "verdict": "rejected",
    "date": "2026-11-10",
    "words": "this is still not up to my standard",
-   "why": "a table: level back, four legs in a comb, flat panels split by seam lines, a decal for a shoulder"
+   "why": "a table: level back, four legs in a comb, flat panels split by seam lines, a decal for a shoulder",
+   "set": "camp-beasts"
   },
   {
    "id": "bruma-side",
@@ -107,7 +113,8 @@
    "verdict": "rejected",
    "date": "2026-11-10",
    "words": "this is still not up to my standard",
-   "why": "a plush toy: round, short legs, a saddle cloth doing the work the animal should"
+   "why": "a plush toy: round, short legs, a saddle cloth doing the work the animal should",
+   "set": "camp-beasts"
   },
   {
    "id": "bruma-front",
@@ -116,7 +123,8 @@
    "verdict": "rejected",
    "date": "2026-11-10",
    "words": "this is still not up to my standard",
-   "why": "a symmetric toy face; nothing in the shape says bear"
+   "why": "a symmetric toy face; nothing in the shape says bear",
+   "set": "camp-beasts"
   },
   {
    "id": "ibex",
@@ -125,7 +133,8 @@
    "verdict": "rejected",
    "date": "2026-11-10",
    "words": "none (of round 2)",
-   "why": "the horns read, the animal does not: a box body in panels, stiff legs, dull tan on snow"
+   "why": "the horns read, the animal does not: a box body in panels, stiff legs, dull tan on snow",
+   "set": "camp-beasts"
   },
   {
    "id": "badger",
@@ -134,7 +143,8 @@
    "verdict": "rejected",
    "date": "2026-11-10",
    "words": "none (of round 2)",
-   "why": "a striped wedge: no neck, no feet, no eye"
+   "why": "a striped wedge: no neck, no feet, no eye",
+   "set": "camp-beasts"
   },
   {
    "id": "owl",
@@ -143,7 +153,8 @@
    "verdict": "rejected",
    "date": "2026-11-10",
    "words": "none (of round 2)",
-   "why": "an egg with a scarf: white on snow, the scarf is the only shape"
+   "why": "an egg with a scarf: white on snow, the scarf is the only shape",
+   "set": "camp-beasts"
   },
   {
    "id": "wolf-timber",
@@ -162,7 +173,8 @@
    "date": "2026-10-04",
    "words": "really bad",
    "why": "a verdict on the change, not the drawing: it altered the silhouette and face of a bear he liked. Not used as an anchor",
-   "anchor": false
+   "anchor": false,
+   "set": "bear"
   },
   {
    "id": "scout-heroic",
@@ -180,7 +192,8 @@
    "verdict": "rejected",
    "date": "2026-11-16",
    "words": "E/F/G do not look good",
-   "why": "a block of team colour seen from a different camera than the rest of the game"
+   "why": "a block of team colour seen from a different camera than the rest of the game",
+   "set": "siege"
   },
   {
    "id": "siege-f",
@@ -189,7 +202,8 @@
    "verdict": "rejected",
    "date": "2026-11-16",
    "words": "E/F/G do not look good",
-   "why": "a toy tank: one fat tube on a box, nothing that looks at you"
+   "why": "a toy tank: one fat tube on a box, nothing that looks at you",
+   "set": "siege"
   },
   {
    "id": "siege-g",
@@ -198,7 +212,8 @@
    "verdict": "rejected",
    "date": "2026-11-16",
    "words": "E/F/G do not look good",
-   "why": "parts laid side by side, no one shape leads"
+   "why": "parts laid side by side, no one shape leads",
+   "set": "siege"
   },
   {
    "id": "place-perch",
@@ -207,7 +222,8 @@
    "verdict": "kept",
    "date": "2026-10-13",
    "words": "picked the bird (D, then H): build. The stone round under it came later and he has not judged it",
-   "why": "the bird is the landmark: the biggest, darkest, most saturated thing in view, on its own floor with a worn edge"
+   "why": "the bird is the landmark: the biggest, darkest, most saturated thing in view, on its own floor with a worn edge",
+   "set": "perch"
   },
   {
    "id": "place-lair-ring",
@@ -216,7 +232,8 @@
    "verdict": "rejected",
    "date": "2026-10-19",
    "words": "really bad; the lair walls and details don't make sense",
-   "why": "masonry nobody built, on open snow: the props are louder than the bear"
+   "why": "masonry nobody built, on open snow: the props are louder than the bear",
+   "set": "lair"
   },
   {
    "id": "place-lair-fall",
@@ -225,7 +242,8 @@
    "verdict": "rejected",
    "date": "2026-10-20",
    "words": "dislikes all of round 4: think about how League shows its camps",
-   "why": "a prop set down in a field: nothing encloses it, the health bar sits on the rock"
+   "why": "a prop set down in a field: nothing encloses it, the health bar sits on the rock",
+   "set": "lair"
   },
   {
    "id": "place-lair-snag",
@@ -234,7 +252,8 @@
    "verdict": "rejected",
    "date": "2026-10-20",
    "words": "dislikes all of round 4: think about how League shows its camps",
-   "why": "a ring of pines with one sign in it: no floor of its own, no mouth, no reason to look"
+   "why": "a ring of pines with one sign in it: no floor of its own, no mouth, no reason to look",
+   "set": "lair"
   },
   {
    "id": "layout-organic",
@@ -243,7 +262,8 @@
    "verdict": "kept",
    "date": "2026-11-16",
    "words": "picked natural shapes on the same layout",
-   "why": "groves of different sizes, a creek, a pond: every corner is a place you could name"
+   "why": "groves of different sizes, a creek, a pond: every corner is a place you could name",
+   "set": "layout"
   },
   {
    "id": "layout-grid",
@@ -252,7 +272,198 @@
    "verdict": "rejected",
    "date": "2026-11-16",
    "words": "picked natural shapes on the same layout",
-   "why": "rectangles on a ruler: clean to walk, nothing to remember"
+   "why": "rectangles on a ruler: clean to walk, nothing to remember",
+   "set": "layout"
+  },
+  {
+   "id": "place-mid-old",
+   "file": "place-mid-old.png",
+   "kind": "place",
+   "verdict": "rejected",
+   "date": "2026-10-14",
+   "words": "the river, ice, bridge and road overlap in the middle \"in a non intentional way\"",
+   "why": "four grounds cross with no edge deciding between them",
+   "set": "middle"
+  },
+  {
+   "id": "place-mid-dam",
+   "file": "place-mid-dam.png",
+   "kind": "place",
+   "verdict": "kept",
+   "date": "2026-10-14",
+   "words": "A and B are awesome",
+   "why": "one built thing explains the road, the ice and the falling water",
+   "set": "middle"
+  },
+  {
+   "id": "place-mid-ring",
+   "file": "place-mid-ring.png",
+   "kind": "place",
+   "verdict": "kept",
+   "date": "2026-10-14",
+   "words": "A and B are awesome",
+   "why": "one great round shape with a job, the road straight through it",
+   "set": "middle"
+  },
+  {
+   "id": "place-mid-plain",
+   "file": "place-mid-plain.png",
+   "kind": "place",
+   "verdict": "kept",
+   "date": "2026-10-14",
+   "words": "plain ice is definitely better",
+   "why": "the same ring with less in it: calm floor, all the detail at the wall",
+   "set": "middle"
+  },
+  {
+   "id": "place-mid-blocks",
+   "file": "place-mid-blocks.png",
+   "kind": "place",
+   "verdict": "kept",
+   "date": "2026-10-14",
+   "words": "picked cut blocks over field stone, a fallen panel and a frozen spill",
+   "why": "the breaks are clean cut stones, not rubble",
+   "set": "middle"
+  },
+  {
+   "id": "place-lair-arch",
+   "file": "place-lair-arch.png",
+   "kind": "place",
+   "verdict": "rejected",
+   "date": "2026-10-19",
+   "words": "the lair walls and details don't make sense",
+   "why": "nobody would have built it, and it stands on open snow",
+   "set": "lair"
+  },
+  {
+   "id": "place-lair-basin",
+   "file": "place-lair-basin.png",
+   "kind": "place",
+   "verdict": "rejected",
+   "date": "2026-10-19",
+   "words": "the lair walls and details don't make sense",
+   "why": "a stone pool for a bear, on open snow",
+   "set": "lair"
+  },
+  {
+   "id": "place-lair-cave",
+   "file": "place-lair-cave.png",
+   "kind": "place",
+   "verdict": "rejected",
+   "date": "2026-10-19",
+   "words": "really bad",
+   "why": "a smooth lump with a hole, on open snow",
+   "set": "lair"
+  },
+  {
+   "id": "place-lair-boulders",
+   "file": "place-lair-boulders.png",
+   "kind": "place",
+   "verdict": "rejected",
+   "date": "2026-10-19",
+   "words": "really bad",
+   "why": "even stones on a circle, on open snow",
+   "set": "lair"
+  },
+  {
+   "id": "place-lair-hollow",
+   "file": "place-lair-hollow.png",
+   "kind": "place",
+   "verdict": "rejected",
+   "date": "2026-10-19",
+   "words": "really bad",
+   "why": "the lump again with a few pines beside it",
+   "set": "lair"
+  },
+  {
+   "id": "place-lair-claws",
+   "file": "place-lair-claws.png",
+   "kind": "place",
+   "verdict": "rejected",
+   "date": "2026-10-20",
+   "words": "dislikes all of round 4: think about how League shows its camps",
+   "why": "marks on empty ground",
+   "set": "lair"
+  },
+  {
+   "id": "place-base-gates",
+   "file": "place-base-gates.png",
+   "kind": "place",
+   "verdict": "rejected",
+   "date": "2026-11-18",
+   "words": "I don't like the gates, keep thinking about base layout",
+   "why": "a white wall round the front of the court",
+   "set": "base"
+  },
+  {
+   "id": "place-base-crown",
+   "file": "place-base-crown.png",
+   "kind": "place",
+   "verdict": "rejected",
+   "date": "2026-11-18",
+   "words": "I don't like the gates, keep thinking about base layout",
+   "why": "short white wall pieces round the court",
+   "set": "base"
+  },
+  {
+   "id": "place-base-open",
+   "file": "place-base-open.png",
+   "kind": "place",
+   "verdict": "kept",
+   "date": "2026-11-18",
+   "words": "ship it",
+   "why": "a wide open court, two towers, the woods as its wall",
+   "set": "base"
+  },
+  {
+   "id": "place-shop-tent",
+   "file": "place-shop-tent.png",
+   "kind": "place",
+   "verdict": "rejected",
+   "date": "2026-11-17",
+   "words": "better shop, more quality, a little bigger",
+   "why": "a small stall set down beside the road",
+   "set": "shop"
+  },
+  {
+   "id": "place-shop-snow",
+   "file": "place-shop-snow.png",
+   "kind": "place",
+   "verdict": "rejected",
+   "date": "2026-11-17",
+   "words": "better shop, more quality, a little bigger",
+   "why": "white blocks on white snow",
+   "set": "shop"
+  },
+  {
+   "id": "place-shop-court",
+   "file": "place-shop-court.png",
+   "kind": "place",
+   "verdict": "kept",
+   "date": "2026-11-17",
+   "words": "looks good; then \"build it\" once the ground and trees were made to fit the shop",
+   "why": "a room of stone and pine made for one owner",
+   "set": "shop"
+  },
+  {
+   "id": "place-orca-cove",
+   "file": "place-orca-cove.png",
+   "kind": "place",
+   "verdict": "kept",
+   "date": "2026-11-17",
+   "words": "picked the side ledges with the waterfall: \"build it\"",
+   "why": "a stone rim and a waterfall round the one owner, cut into deep woods",
+   "set": "cove"
+  },
+  {
+   "id": "place-reeds",
+   "file": "place-reeds.png",
+   "kind": "place",
+   "verdict": "kept",
+   "date": "2026-10-20",
+   "words": "picked frost reeds over a tall bank and snow pillows",
+   "why": "a second colour and a real texture on the snow",
+   "set": "reeds"
   }
  ]
 }
