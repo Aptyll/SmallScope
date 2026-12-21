@@ -1,4 +1,6 @@
-# PARKED, not a step of the art skill (Noah 2026-11-18: a note, not a rule). An idea for a judge:
+# NOT A JUDGE (tested 2026-12-21): on a subject Noah has not judged yet a reader does no better than
+# always saying no, with his verdicts or without. Of use only from a subject's second round on, when
+# his answer to the first is in the library. Never a step of the art skill. How it works:
 # new art among what Noah kept and what he rejected, for one fresh reader.
 # No ruler tells good art from bad here (docs/dev/art.md), the author cannot judge their own
 # work, and a fresh reader's own taste is not Noah's (docs/dev/art-bar.md, What was measured). So
@@ -9,7 +11,7 @@
 #                                    [--beside pine.png,pump.png] [--frame game.png --new 5,6] [--seed 1]
 #   python3 app/art/review.py frame  OUT new-frame.png --is "the orca" [--kind place|layout|hud|effect]
 #   python3 app/art/review.py verdict OUT answers.json     PASS or FAIL from the reader's JSON
-#   python3 app/art/review.py add ID file.png --kind K --verdict kept|rejected --words "his words" [--why ".."] [--date D]
+#   python3 app/art/review.py add ID file.png --kind K --verdict kept|rejected --words "his words" [--why ".."] [--date D] [--set JOB]
 #   python3 app/art/review.py wall out.png                 the whole library on one sheet
 #
 # sprite / frame write OUT/ and, beside it, OUT.key.json. The sheet has three bands: pieces of the
@@ -92,6 +94,9 @@ def pick(kind, like, seed, skip=()):
         random.Random(seed).shuffle(its)
         h = 0 if len(its) < 3 else 1 if len(its) < 5 else 2
         hidden += its[:h]; shown += its[h:]
+    # a sibling gives a hidden piece away, and then the reader's score means nothing
+    told = {it.get('set') for it in hidden} - {None}
+    shown = [it for it in shown if it.get('set') not in told]
     if not any(it['kind'] == kind for it in shown + hidden):
         print('the library has no %s yet: %s' % (kind, 'this is a plain blind read' if not shown else 'the anchors are other kinds, so the call is weak') + '. File Noah\'s verdict with `add` afterwards.')
     return shown, hidden
@@ -248,7 +253,7 @@ def verdict(a):
 
 
 def add(a):
-    o, files = opts(a, ('kind', 'verdict', 'words', 'why', 'date'))
+    o, files = opts(a, ('kind', 'verdict', 'words', 'why', 'date', 'set'))
     if len(files) < 2 or o.get('verdict') not in ('kept', 'rejected') or not o.get('kind') or not o.get('words'):
         print('usage: review.py add ID file.png --kind beast|hero|machine|prop|icon|place|layout|hud|effect --verdict kept|rejected --words "what Noah said" [--why "your reading"] [--date YYYY-MM-DD]'); return 1
     ident, src = files[0], files[1]
@@ -256,7 +261,7 @@ def add(a):
     if any(it['id'] == ident for it in d['items']): print('the library already has ' + ident); return 1
     im = Image.open(src); im = im.convert('RGB') if o['kind'] in PLACES else trim(im)
     im.save(os.path.join(BAR, ident + '.png'))
-    d['items'].append(dict(id=ident, file=ident + '.png', kind=o['kind'], verdict=o['verdict'], date=o.get('date', datetime.date.today().isoformat()), words=o['words'], why=o.get('why', '')))
+    d['items'].append(dict(id=ident, file=ident + '.png', kind=o['kind'], verdict=o['verdict'], date=o.get('date', datetime.date.today().isoformat()), words=o['words'], why=o.get('why', ''), **({'set': o['set']} if o.get('set') else {})))
     json.dump(d, open(INDEX, 'w', encoding='utf8'), indent=1, ensure_ascii=False)
     print('added', ident, im.size); return 0
 

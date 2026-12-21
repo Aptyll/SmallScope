@@ -16,9 +16,12 @@ Three things were found:
 - **The author cannot judge their own work.** You know what it is meant to be. The judge is one
   fresh reader ([the judge step](#the-judge-step)).
 - **A fresh reader's own taste is not his.** Asked which pieces it would ship, a reader with only
-  a rubric put his rejected pieces above his kept ones more often than not. Shown his verdicts
-  first, it called 23 of 26 held-out pieces as he did ([what was measured](#what-was-measured)).
-  So the reader is always shown what he kept and what he rejected, and is asked what he would say.
+  a rubric put his rejected pieces above his kept ones more often than not.
+- **Showing it his verdicts does not fix that for a new subject.** November's 23 of 26 came from
+  readers who were shown pieces of the same job as the ones they judged. With whole subjects held
+  back, readers called 21 of 35 as he did, the same as without his verdicts and the same as always
+  saying no ([what was measured](#what-was-measured)). So **no reader's yes stands in for his**:
+  show him early, and cheaply.
 
 ## The five gates
 
@@ -95,8 +98,9 @@ piece is rejected, draw a new subject, do not polish the old one.
 
 ## The judge step
 
-Parked: an idea, tried and measured below, not part of the art skill. How it runs if it is ever
-wanted:
+Not part of the art skill, and **not a judge of a subject he has not seen**. It has a use from a
+subject's second round on: with his answer to round one in the library (`add --set JOB`), a reader
+can say whether round two repeats what he turned down. How it runs:
 
 ```
 python3 app/art/review.py sprite W/rv new.png --is "wild boar" --kind beast --beside W/refs/tree.0.png --frame W/frame-snow.png --new 5
@@ -144,32 +148,28 @@ that looks somewhere; what he rejected is mostly bigger, stiffer and built from 
 
 ## What was measured
 
-Both tests used the library's own sprites with the verdicts hidden (2026-11-17; sheets, keys and
-answers are in the project files under `visual-bar/backtest/`).
+**December (2026-12-21), whole subjects held back.** The reader never saw a piece from the same job
+as one it judged. Fresh readers, one run each unless said.
 
-| the reader was given | result |
-| --- | --- |
-| the fault list only, and asked what it would ship (4 readers, 2 sheets) | it ranked a kept piece above a rejected one in 7% to 52% of pairs: worse than a coin. It liked the bigger, more rendered pieces (the siege guns, the redrawn bear, the boar) and called the heroes mannequins |
-| Noah's kept and rejected pieces first, then asked what he would say (4 readers, 18 held-out pieces) | 15 of 18 as he did. All 10 rejected pieces were called rejected. The 3 misses were pieces he kept: his own deer and bunny, and PORTITOR |
+| the test | with his verdicts shown | without |
+| --- | --- | --- |
+| 18 scenes: the ring, the lairs, the bases, the shops, the cove, the reeds | 11 as he did | 12 |
+| 17 sprites: beasts, machines | 10 | 9 |
+| both, against always saying "rejected" (21 of 35) | 21 | 21 |
+| his pick among finished options, 9 rounds no later picture gave away (luck: about 3) | 4 and 4 | 4 and 5 |
 
-What that means, and its limits:
+- What readers liked and he did not: the frozen fall and the den arch (built, dramatic), the boar,
+  the humped bear. What he kept and they turned down: all but one of the ring's rounds, the perch,
+  the reeds, the pump.
+- Where a scene set mixed kept and rejected, they still ranked most kept ones higher (20 of 24
+  pairs with his verdicts, 22 without). They see what is weak. They do not know where his line is,
+  and among finished options they do not know which he will take.
+- Eighteen pick rounds were asked, and nine had to be thrown out: readers worked the answer out from
+  later rounds in the same folder. One subject per folder, always.
+- Small samples. They rule out a judge that is right nine times in ten, not a slight edge.
 
-- The gate is strict: in this sample nothing he rejected got through, and about one kept piece in
-  three was failed. A pass is worth something; a fail on a piece unlike anything in the library is
-  worth less.
-- The misses came when the K band held no piece of the same kind (a deer judged against a pump and
-  a bear). Anchors of the same kind matter, and the beasts have only three kept pieces.
-- Eighteen pieces is a small sample, and part of the score is the easy rule "small and simple is
-  kept". It is evidence the method works, not proof.
-- A place cannot be judged this way yet. Without his verdicts shown, the reader preferred the
-  built lairs he rejected. With them shown (one kept place, two rejected), it still called the
-  hidden ice-fall lair kept. The library holds one kept place: until it holds more, the seven
-  rules above and Noah's own eye decide a place, and `verdict` will say its reader failed.
-- The command was then run as shipped on a piece no thread had shown him (a musk ox an earlier
-  round drew and dropped): the reader called all 4 hidden pieces as he did and failed the ox as
-  "a boulder with a blue stripe". With the 18 above that is 19 of 22.
-- The finished-or-placeholder question and the neighbours came later, from the finding that every
-  flat round passed "what is it" ([art.md](art.md), What was tried). One run with them in (the ox
-  beside the pine and the pump): the reader called 4 of 4 hidden pieces as he did, called both
-  kept pieces and both neighbours finished, and failed the ox as a placeholder ranked under both.
-  That is one run: the two craft checks are much less tested than the call.
+**November (2026-11-17), siblings shown.** A fault list alone ranked a kept piece above a rejected
+one in 7% to 52% of pairs (4 readers). With his verdicts first, readers called 23 of 26 as he did,
+but the pieces shown and the pieces judged came from the same jobs (one boar round hidden, the ibex
+and badger of the same round shown as rejected). That is the second-round use above and says
+nothing about a new subject.
